@@ -84,7 +84,19 @@ body.guest-mode #guestExit{display:inline-block;position:absolute;z-index:40;top
 
 @media(prefers-reduced-motion:reduce){.scene,.scene.entering .copy,.transition-overlay:before{animation:none!important;transition:none!important}}
 @media(max-width:760px){.layout{grid-template-columns:1fr}aside{max-height:none;border-right:0;border-bottom:1px solid #594344}.phone{height:700px}}
-</style></head><body>
+
+/* GUEST WEBSITE MODE: active from the first paint; editor remains hidden. */
+html,body{margin:0!important;min-height:100%!important;background:#090707!important}
+body.guest-mode{overflow:hidden!important;min-height:100vh!important}
+body.guest-mode>header,
+body.guest-mode>.layout>aside,
+body.guest-mode>.layout>.preview>.bar,
+body.guest-mode>.layout>.preview>p{display:none!important}
+body.guest-mode>.layout{display:block!important;width:100%!important;min-height:100vh!important;margin:0!important;padding:0!important}
+body.guest-mode>.layout>main.preview{position:fixed!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:0!important;margin:0!important;padding:0!important;background:#090707!important;z-index:1!important}
+body.guest-mode .phone{position:relative!important;width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;min-height:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body.guest-mode #guestExit{display:none!important}
+\n</style></head><body class="guest-mode">
 <header><div><b>AG — Wedding Invitation Studio</b><br><small>Live preview · auto-saves text and design on this device</small></div><span id="status">Ready</span></header>
 <div class="layout"><aside>
 <section class="panel"><h3>Wedding details</h3>
