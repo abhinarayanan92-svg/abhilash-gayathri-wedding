@@ -68,8 +68,18 @@ body.guest-mode #guestExit{display:inline-block;position:absolute;z-index:40;top
 </style><style>
 .phone .scene{transform:none!important;filter:none!important;clip-path:none!important;transition:opacity 1.2s ease-in-out!important}
 .phone .scene.outgoing{opacity:1!important;z-index:3}.phone .scene.incoming{opacity:0!important;z-index:4}.phone .scene.incoming.reveal-in{opacity:1!important}
-.transition-overlay,[data-panel="musicPanel"],#musicPanel,#guestExit{display:none!important}
-</style><style>#guestName{background:#fffdf6!important;color:#4a1b25!important}</style></head><body class="">
+.transition-overlay,[data-panel="musicPanel"],#musicPanel{display:none!important}
+</style><style>#guestName{background:#fffdf6!important;color:#4a1b25!important}</style><style id="guest-first-critical">
+/* Guest-first startup: hide the editor before the page can paint. */
+html,body{margin:0;min-height:100%;background:#090707}
+body.guest-mode{overflow:hidden!important}
+body.guest-mode>header,body.guest-mode>.layout>aside,body.guest-mode .preview>.bar,body.guest-mode .preview>p{display:none!important}
+body.guest-mode>.layout{display:block!important;min-height:100vh!important}
+body.guest-mode>.layout>main.preview{position:fixed!important;inset:0!important;padding:0!important;margin:0!important;width:100vw!important;height:100dvh!important;display:flex!important;justify-content:center!important;align-items:center!important;background:#090707!important;z-index:1}
+body.guest-mode .phone{width:100vw!important;height:100dvh!important;min-height:0!important;max-width:none!important;border:0!important;border-radius:0!important}
+body.guest-mode #guestExit{display:inline-block!important;position:absolute!important;z-index:40!important;top:14px!important;right:14px!important}
+</style>
+</head><body class="guest-mode" data-opening-mode="guest">
 <header><div><b>AG — Wedding Invitation Studio</b><br><small>Live preview · auto-saves text and design on this device</small></div><span id="status">✓ Saved on this device</span></header>
 <div class="layout"><aside>
 <section class="panel"><h3>Wedding details</h3>
@@ -177,6 +187,5 @@ function erase(e){if(!painting)return;e.preventDefault();let r=c.getBoundingClie
 c.onpointerdown=e=>{painting=true;c.setPointerCapture(e.pointerId);erase(e)};c.onpointermove=erase;c.onpointerup=()=>{painting=false;check()};c.onpointercancel=()=>painting=false;
 function check(){let a=cx.getImageData(0,0,c.width,c.height).data,n=0;for(let i=3;i<a.length;i+=4)if(a[i]===0)n++;if(!scratched&&n/(a.length/4)>.28){scratched=true;c.style.transition='opacity .5s';c.style.opacity=0;pop()}}
 function pop(){const host=document.getElementById('poppers'),card=document.querySelector('.scratch'),hr=host.getBoundingClientRect(),r=card.getBoundingClientRect(),ox=r.left-hr.left+r.width/2,oy=r.top-hr.top+r.height/2;for(let i=0;i<105;i++){const p=document.createElement('i');p.className='piece';p.style.left=ox+'px';p.style.top=oy+'px';p.style.background=['#e6c56e','#f6e8c7','#a72e3c','#d98b36','#fff'][i%5];const angle=Math.random()*Math.PI*2,dist=65+Math.random()*190;p.style.setProperty('--x',(Math.cos(angle)*dist)+'px');p.style.setProperty('--y',(Math.sin(angle)*dist+55)+'px');p.style.animationDelay=Math.random()*.18+'s';host.append(p);setTimeout(()=>p.remove(),2300)}}
-</script><script>document.body.classList.add('guest-mode');
-document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('active',s.dataset.i==='0'));showStory(0);playSceneVideos(0);
+</script><script>document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('active',s.dataset.i==='0'));showStory(0);playSceneVideos(0);
 document.addEventListener('click',()=>{if(lampStarted&&songAudio.paused)songAudio.play().catch(()=>{})});</script></body></html>
